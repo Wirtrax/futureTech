@@ -3,3 +3,9 @@
 @use 'variables';
 @use 'utils';
 @use 'globals';
+
+@use './blocks/_burger-button.scss';
+@use './blocks/_button.scss';
+@use './blocks/_header.scss';
+@use './blocks/_icon.scss';
+@use './blocks/_logo.scss';
