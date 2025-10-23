@@ -278,6 +278,10 @@ svg * {
   }
 }
 
+html.is-lock {
+  overflow: hidden;
+}
+
 body {
   font-size: clamp(0.875rem, 0.8112745098rem + 0.2614379085vw, 1.125rem);
   font-family: var(--font-family-base);
@@ -484,38 +488,61 @@ button[aria-lable]::before {
   border-radius: 0.5rem;
 }
 
-.header__promo {
+.header,
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  animation-name: scrolling-header;
+  animation-fill-mode: both;
+  animation-timeline: scroll();
+  animation-range: 6.25rem 12.5rem;
+}
+@keyframes scrolling-header {
+  to {
+    box-shadow: 0 0 1.5rem 0 var(--color-dark-15);
+  }
+}
+.header__promo,
+header__promo {
   padding-block: 1.25rem;
   text-align: center;
   border-bottom: var(--border);
+  background-color: var(--color-dark);
 }
 @media (width <= 47.99875rem) {
-  .header__promo {
+  .header__promo,
+  header__promo {
     padding-block: 0.875rem;
   }
 }
-.header__body {
+.header__body,
+header__body {
   padding-block: 1.5rem;
   background-color: var(--color-dark-10);
 }
 @media (width <= 47.99875rem) {
-  .header__body {
+  .header__body,
+  header__body {
     padding-block: 1.25rem;
   }
 }
-.header__body-inner {
+.header__body-inner,
+header__body-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
   column-gap: 1rem;
 }
 @media (width > 47.99875rem) {
-  .header__overlay {
+  .header__overlay,
+  header__overlay {
     display: contents;
   }
 }
 @media (width <= 47.99875rem) {
-  .header__overlay {
+  .header__overlay,
+  header__overlay {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -526,7 +553,8 @@ button[aria-lable]::before {
     background-color: var(--color-dark-10);
     transition-duration: var(--transition-duration);
   }
-  .header__overlay:not(.is-active) {
+  .header__overlay:not(.is-active),
+  header__overlay:not(.is-active) {
     opacity: 0;
     visibility: hidden;
     display: none;
@@ -534,32 +562,38 @@ button[aria-lable]::before {
   }
 }
 @media (width <= 47.99875rem) {
-  .header__menu {
+  .header__menu,
+  header__menu {
     overflow-y: auto;
   }
 }
-.header__menu-list {
+.header__menu-list,
+header__menu-list {
   display: flex;
   align-items: center;
   column-gap: 1rem;
 }
 @media (width <= 47.99875rem) {
-  .header__menu-list {
+  .header__menu-list,
+  header__menu-list {
     flex-direction: column;
     row-gap: 1rem;
   }
 }
-.header__menu-link {
+.header__menu-link,
+header__menu-link {
   padding: 0.875rem 1.5rem;
   color: --color-gray-50;
 }
 @media (width <= 90.06125rem) {
-  .header__menu-link {
+  .header__menu-link,
+  header__menu-link {
     padding: 0.625rem 1.125rem;
     column-gap: 0.375rem;
   }
 }
-.header__menu-link.is-active {
+.header__menu-link.is-active,
+header__menu-link.is-active {
   color: var(--color-light);
   background-color: var(--color-dark);
   border: var(--border);
@@ -568,7 +602,8 @@ button[aria-lable]::before {
   pointer-events: none;
 }
 @media (width <= 47.99875rem) {
-  .header__menu-contact-us-link {
+  .header__menu-contact-us-link,
+  header__menu-contact-us-link {
     width: 100%;
     max-width: 18.75rem;
     align-self: center;
