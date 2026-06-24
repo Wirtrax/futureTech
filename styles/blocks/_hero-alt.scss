@@ -1,0 +1,45 @@
+@use '../helpers' as *;
+
+.hero-alt {
+    &__header {
+        padding-block: rem(130) rem(150);
+        border-bottom: var(--border);
+
+        @include laptop {
+            padding-block: rem(80) rem(100);
+        }
+
+        @include mobile {
+            padding-block: rem(40);
+        }
+
+        &-inner {
+            display: grid;
+            align-items: center;
+            gap: rem(20) rem(80);
+
+            @include laptop {
+                column-gap: rem(60);
+            }
+
+            @include mobile-above {
+                grid-template-columns: auto 1fr;
+            }
+
+            @include mobile {
+                row-gap: rem(20);
+            }
+        }
+    }
+
+    &__title {
+        grid-column: 1/-1;
+
+        &-hidden-part {
+            @include mobile-above {
+                @include visually-hidden
+            }
+        }
+    }
+
+}
