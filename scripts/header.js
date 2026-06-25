@@ -8,8 +8,6 @@ class Header {
         isActive: 'is-active',
         isLock: 'is-lock'
     }
-
-
     constructor() {
         this.rootElement = document.querySelector(this.selectors.root)
         this.overlayElement = this.rootElement.querySelector(this.selectors.overlay)
@@ -25,7 +23,5 @@ class Header {
     bindEvents() {
         this.burgerButtonElement.addEventListener('click', this.onBurgerButtonClick)
     }
-
-
 }
 export default Header
